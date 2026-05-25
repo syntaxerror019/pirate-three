@@ -1,0 +1,344 @@
+:root {
+    --app-bg: #0a0a0a;
+    --app-surface: #141414;
+    --app-surface-hover: #262626;
+    --app-primary: #e50914; /* Netflix red */
+    --app-text: #ffffff;
+    --app-text-muted: #b3b3b3;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --app-radius: 8px;
+    --app-nav-height: 70px;
+    --app-bottom-nav: 60px;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* App Navigation (Desktop) */
+.app-nav {
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    backdrop-filter: blur(4px);
+    transition: background-color 0.3s ease;
+    height: var(--app-nav-height);
+}
+
+.app-nav.scrolled {
+    background-color: var(--app-bg);
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--app-primary);
+    letter-spacing: -0.5px;
+}
+
+.desktop-links .nav-link {
+    color: var(--app-text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-right: 1.5rem;
+    transition: color 0.2s;
+}
+
+.desktop-links .nav-link:hover, .desktop-links .nav-link.active {
+    color: var(--app-text);
+}
+
+.nav-icon {
+    color: var(--app-text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-icon:hover {
+    color: var(--app-primary);
+}
+
+/* Mobile Bottom Navigation */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--app-bottom-nav);
+    background-color: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--app-text-muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    width: 100%;
+    padding: 8px 0;
+}
+
+.mobile-bottom-nav .nav-item i {
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+}
+
+.mobile-bottom-nav .nav-item.active,
+.mobile-bottom-nav .nav-item:hover {
+    color: var(--app-text);
+}
+
+/* Main Content Area */
+.app-main {
+    padding-top: var(--app-nav-height);
+    padding-bottom: calc(var(--app-bottom-nav) + 20px);
+    min-height: 100vh;
+}
+
+@media (min-width: 992px) {
+    .app-main {
+        padding-bottom: 40px;
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+    background: linear-gradient(to top, var(--app-bg) 0%, rgba(10,10,10,0.5) 100%);
+    margin-top: -var(--app-nav-height);
+    padding-top: calc(var(--app-nav-height) + 2rem);
+}
+
+.search-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    background-color: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 1rem 1.5rem 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    background-color: rgba(255,255,255,0.25);
+    border-color: var(--app-primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.2);
+}
+
+.search-input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.search-icon {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.8);
+    font-size: 1.2rem;
+}
+
+/* Movie Carousel */
+.carousel-container {
+    padding: 1.5rem 0 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 992px) {
+    .carousel-container { padding-left: 3rem; }
+}
+
+.carousel-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--app-text);
+    font-weight: 600;
+}
+
+.movie-row {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 12px;
+    padding-bottom: 1.5rem; /* For scrollbar */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar for cleaner look, but keep functionality */
+.movie-row::-webkit-scrollbar {
+    height: 6px;
+}
+.movie-row::-webkit-scrollbar-track {
+    background: transparent;
+}
+.movie-row::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+.movie-card {
+    flex: 0 0 auto;
+    width: 140px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-radius: var(--app-radius);
+}
+
+@media (min-width: 768px) {
+    .movie-card { width: 180px; }
+    .movie-card:hover {
+        transform: scale(1.05) translateY(-5px);
+        z-index: 10;
+    }
+}
+
+.poster-img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: var(--app-radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    background-color: var(--app-surface);
+}
+
+.movie-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 50%);
+    border-radius: var(--app-radius);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.movie-card:hover .movie-overlay {
+    opacity: 1;
+}
+
+/* Mobile: always show title if no hover */
+@media (max-width: 767px) {
+    .movie-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 40%);
+    }
+}
+
+.movie-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-meta {
+    font-size: 0.7rem;
+    color: var(--app-primary);
+    font-weight: 600;
+}
+
+/* TPB Search Results Modernization */
+.search-results-container {
+    padding: 0 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.torrent-card {
+    background-color: var(--app-surface);
+    border-radius: var(--app-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background-color 0.2s;
+}
+
+.torrent-card:hover {
+    background-color: var(--app-surface-hover);
+}
+
+.torrent-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--app-text);
+    margin-bottom: 0.5rem;
+    word-break: break-all;
+}
+
+.torrent-stats {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: var(--app-text-muted);
+    margin-bottom: 1rem;
+}
+
+.stat-item i {
+    margin-right: 4px;
+}
+.stat-seeds { color: #2ecc71; }
+.stat-leeches { color: #e74c3c; }
+.stat-size { color: #3498db; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+}
+
+.btn-primary:hover, .btn-primary:active {
+    background-color: #b80710 !important;
+    border-color: #b80710 !important;
+}
+
+.btn-outline-light {
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-weight: 500;
+}
